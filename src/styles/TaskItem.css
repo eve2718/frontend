@@ -1,0 +1,187 @@
+.task-row {
+  background: var(--bg-primary);
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: var(--shadow-dark);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.task-row:hover {
+  transform: translateY(-2px);
+  box-shadow: 12px 12px 20px #c8d0e7, -12px -12px 20px #ffffff;
+}
+
+.task-row.done {
+  opacity: 0.7;
+  background: linear-gradient(135deg, var(--accent-green), var(--bg-primary));
+}
+
+.task-row.done::before {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  color: var(--accent-green);
+  font-weight: bold;
+}
+
+.left-area {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.left-area input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  background: var(--bg-primary);
+  border: none;
+  border-radius: 8px;
+  box-shadow: var(--shadow-inset);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  accent-color: var(--accent-blue);
+}
+
+.left-area input[type="checkbox"]:checked {
+  box-shadow: var(--shadow-pressed);
+  background: var(--accent-blue);
+}
+
+.meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.meta .title {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.task-row.done .meta .title {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.meta .desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.4;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.meta .date {
+  color: var(--accent-yellow);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.btn-edit, .btn-del {
+  background: var(--bg-primary);
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-dark);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-edit:hover {
+  box-shadow: var(--shadow-pressed);
+  color: var(--accent-blue);
+  transform: scale(1.1);
+}
+
+.btn-del:hover {
+  box-shadow: var(--shadow-pressed);
+  color: #e53e3e;
+  transform: scale(1.1);
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.edit-in {
+  background: var(--bg-primary);
+  border: none;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-inset);
+  font-size: 1rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.edit-in:focus {
+  box-shadow: var(--shadow-pressed);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.btn-save {
+  background: var(--bg-primary);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-dark);
+  color: var(--accent-green);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-save:hover:not(:disabled) {
+  box-shadow: var(--shadow-pressed);
+  transform: translateY(1px);
+}
+
+.btn-cancel {
+  background: var(--bg-primary);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-dark);
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  box-shadow: var(--shadow-pressed);
+  transform: translateY(1px);
+}
